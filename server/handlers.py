@@ -140,6 +140,11 @@ def load_save():
 
 
 # ---- multiplayer additions -------------------------------------------------
+COSMETIC_TABLES = ("TitleNameRecord", "FightBGRecord", "PlayMatRecord", "SleeveRecord",
+                   "FightSkinRecord", "HomeSkinRecord", "HomeBgRecord", "MyRoomCharacterRecord",
+                   "FurnitureRecord", "EmblemRecord")
+
+
 def _external_dir():
     d = os.environ.get("VGZ_DATA0")
     return os.path.dirname(d.rstrip("/")) if d else None
@@ -183,6 +188,20 @@ def _mp_fixups(save):
             if u["Grade"] == 0 and u["TriggerId"] == 0 and u["SubType"] != 1 and str(u["Id"]) not in owned:
                 quests.grant_item(save, 1100, u["Id"], 1)
         save["mp_all_fv_v1"] = True
+        changed = True
+    if not save.get("mp_all_cosmetics_v1"):
+        # every cosmetic in the game, given once: titles, playmats, sleeves,
+        # fight skins, home skins and backgrounds, My Room characters and
+        # furniture (one of each), and emblems
+        for table in COSMETIC_TABLES:
+            for r in quests.master(table):
+                kind = r.get("Type", r.get("ItemType"))
+                if kind not in quests.INVENTORY_TYPES:
+                    continue
+                lst = quests.INVENTORY_TYPES[kind][0]
+                if str(r["Id"]) not in save.setdefault("inv", {}).setdefault(lst, {}):
+                    quests.grant_item(save, kind, r["Id"], 1)
+        save["mp_all_cosmetics_v1"] = True
         changed = True
     if not save.get("mp_cloud_code"):
         import cloud

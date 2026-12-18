@@ -49,21 +49,24 @@ def master(name):
     return _cache[name]
 
 
-_CHEAP_FIELDS = {  # table -> price field
-    "PrizeExchangeRecord": "RequiredCount",
-    "GachaCostRecord": "Count",
-    "BoxGachaCostRecord": "Count",
-    "PackTicketExchangeRecord": "RequiredCount",
-    "MyRoomShopRecord": "ConsumptionCount",
+_CHEAP_FIELDS = {  # table -> (currency type, currency id, price) fields
+    "PrizeExchangeRecord": ("RequiredItemType", "RequiredItemId", "RequiredCount"),
+    "GachaCostRecord": ("Type", "ItemId", "Count"),
+    "BoxGachaCostRecord": ("Type", "ItemId", "Count"),
+    "MyRoomShopRecord": ("ConsumptionItemType", "ConsumptionItemId", "ConsumptionCount"),
+    "PackTicketExchangeRecord": (None, None, "RequiredCount"),  # trades tickets, not a shop
 }
 
 
 def _cheap(name, rows):
-    field = _CHEAP_FIELDS.get(name)
-    if field:
+    fields = _CHEAP_FIELDS.get(name)
+    if fields:
+        kind, item, count = fields
         for r in rows:
-            if r.get(field, 0) > 1:
-                r[field] = 1
+            if kind and r.get(count, 0) > 0:
+                r[kind], r[item] = GEM_FREE, 101000000  # every shop costs 1 free gem
+            if r.get(count, 0) > 1:
+                r[count] = 1
 
 
 def quest_by_id():
