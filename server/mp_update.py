@@ -9,6 +9,7 @@ the installed files as they are and the game starts normally.
 import hashlib
 import json
 import os
+import re
 import ssl
 import urllib.request
 
@@ -21,11 +22,19 @@ ALLOWED_EXT = (".py", ".json")
 def _context():
     ctx = ssl.create_default_context()
     android_ca = "/system/etc/security/cacerts"
-    if os.path.isdir(android_ca):  # the bundled Python has no CA list of its own
-        try:
-            ctx.load_verify_locations(capath=android_ca)
-        except Exception:
-            pass
+    if os.path.isdir(android_ca):
+        # The bundled Python has no CA list of its own, and Android names these
+        # files with an older hash than OpenSSL's capath lookup expects, so
+        # read every certificate in the folder directly.
+        pems = []
+        for name in os.listdir(android_ca):
+            try:
+                text = open(os.path.join(android_ca, name), encoding="ascii", errors="ignore").read()
+            except OSError:
+                continue
+            pems += re.findall(r"-----BEGIN CERTIFICATE-----.+?-----END CERTIFICATE-----", text, re.S)
+        if pems:
+            ctx.load_verify_locations(cadata="\n".join(pems))
     return ctx
 
 
