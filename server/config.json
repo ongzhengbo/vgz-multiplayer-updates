@@ -1,0 +1,24 @@
+{
+  "auto_complete_quests": false,
+  "show_ended_gachas": false,
+  "event_archive": false,
+  "paid_gem_costs_accept_free_gems": true,
+  "release_event_clans": true,
+  "sp_cards": true,
+  "revive_clan_skins": true,
+  "reissue_event_items": true,
+  "reissue_price": 1,
+  "clan_exp": {
+    "win": 30,
+    "lose": 10,
+    "rank_fight_multiplier": 2
+  },
+  "fv_shop": {
+    "enabled": true,
+    "price": 1
+  },
+  "vp_season": {
+    "rewards": true,
+    "reset_twice_monthly": true
+  }
+}
