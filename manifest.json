@@ -1,10 +1,11 @@
 {
- "version": 3,
+ "version": 4,
  "files": {
+  "server/cloud.py": "79aae04c68398500da110cebda52fa77e551d3de2582264eca797193143f4a67",
   "server/config.json": "5a322fae54221f635d06c8c834d0db7ee457eb5e808f313a605fcbfd4044ebae",
-  "server/handlers.py": "5a9dc36d2cb99ec0c8db836c34fcf32816ec52f17480e225e99b3409358ad38a",
+  "server/handlers.py": "c9ce40356b0029a9044f9cb3a20daec981df3fb9c48278ff060a048cde0e96bb",
   "server/mp_update.py": "741b35786e72f1c6a1a2648833243bfeb672bc35a58600caab2348d3036fc830",
   "server/quests.py": "bd654c9cba9ccd32958d49be31eaca9fce6ad8edc0d97a202366064dca66ec2b",
-  "server/vgz_server.py": "6c54fd4a190785631507c20bca4a7fca01a24caf8e177441060382ca7c11dc36"
+  "server/vgz_server.py": "d73a0781f9011d9b6032a3afcbd9b9b2cb792a19ff98c2125e6854c1feecf190"
  }
 }

@@ -184,6 +184,10 @@ def _mp_fixups(save):
                 quests.grant_item(save, 1100, u["Id"], 1)
         save["mp_all_fv_v1"] = True
         changed = True
+    if not save.get("mp_cloud_code"):
+        import cloud
+        save["mp_cloud_code"] = cloud.new_code()  # secret transfer code for cloud save
+        changed = True
     if changed and os.path.exists(SAVE_PATH):
         write_save(save)
 
@@ -707,7 +711,7 @@ HANDLERS = {
     "VisitMyRoom": lambda ctx: _room_call(myroom.visit, ctx, ctx.data.get("FriendId")),
     "VisitMyRoomRandom": lambda ctx: _room_call(myroom.visit, ctx),
     "PostMyRoomGood": lambda ctx: _room_call(myroom.like, ctx, ctx.data.get("FriendId")),
-    "GetInformationList": lambda ctx: events.info_list(ctx.host),
+    "GetInformationList": lambda ctx: __import__("cloud").add_info(events.info_list(ctx.host), ctx.host),
     "GetBuyGemList": lambda ctx: gemshop.gem_list(ctx.save),
     "GetOrderId": lambda ctx: _gem_call(gemshop.order_id, ctx, ctx.data.get("ProductId")),
     "CheckPurchase": lambda ctx: _gem_call(gemshop.check_purchase, ctx, ctx.data.get("GemShopId")),

@@ -122,6 +122,12 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         # asset cdn: /<pad>/android/<name-or-hash>
         url_path = urllib.parse.unquote(self.path.split("?")[0])
+        if url_path == "/cloudsave" or url_path.startswith("/cloudsave/"):
+            import cloud
+            with LOCK:
+                status, page = cloud.handle_get(url_path, urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query))
+            self._send(status, page.encode("utf-8"), "text/html; charset=utf-8")
+            return
         if url_path == "/archive" or url_path.startswith("/archive/"):
             import events
             with LOCK:
@@ -232,6 +238,8 @@ def main():
         end = max(e["EndDate"] for e in sched)
         if end <= (datetime.datetime.now() + datetime.timedelta(days=14)).strftime("%Y/%m/%d %H:%M:%S"):
             print(f"!! Shop Tournament schedule ends {end}: run  python tools\asset_mods.py  and restart")
+    import cloud
+    cloud.start()
     ThreadingHTTPServer((a.host, a.port), Handler).serve_forever()
 
 
