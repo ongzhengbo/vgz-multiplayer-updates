@@ -1,5 +1,5 @@
 {
- "version": 6,
+ "version": 7,
  "files": {
   "server/cloud.py": "79aae04c68398500da110cebda52fa77e551d3de2582264eca797193143f4a67",
   "server/config.json": "5a322fae54221f635d06c8c834d0db7ee457eb5e808f313a605fcbfd4044ebae",
@@ -7,7 +7,7 @@
   "server/exchange.py": "a288f3e0c11ed682598e2696f7765a774c12a4b03881f21e5e96f94b79ea29a5",
   "server/handlers.py": "45caedefc5e8272b0261d6a809474edf814eeabd2f575e95be2083083c3644bb",
   "server/mp_update.py": "741b35786e72f1c6a1a2648833243bfeb672bc35a58600caab2348d3036fc830",
-  "server/quests.py": "5473583d726b58e609bc119002d461f2cd9a054b94d8880022cd6401d4a50ac7",
+  "server/quests.py": "2865581a46b2734eb415b3bb63b8ba5fa5147396c77bec4473bc6ae7d9d12287",
   "server/vgz_server.py": "d73a0781f9011d9b6032a3afcbd9b9b2cb792a19ff98c2125e6854c1feecf190"
  }
 }

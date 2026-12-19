@@ -59,6 +59,12 @@ _CHEAP_FIELDS = {  # table -> (currency type, currency id, price) fields
 
 
 def _cheap(name, rows):
+    if name == "CraftRecord":  # crafting: every material price becomes 1 (the APK patches the game's copy too)
+        for r in rows:
+            for i in range(1, 6):
+                if r.get("Count%d" % i, 0) > 1:
+                    r["Count%d" % i] = 1
+        return
     fields = _CHEAP_FIELDS.get(name)
     if fields:
         kind, item, count = fields
