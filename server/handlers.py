@@ -484,9 +484,12 @@ def h_update_deck(ctx):
     d["DeckId"] = _deck_id(d.get("DeckId"))
     decks = ctx.save["decks"]
     if d.get("IsDelete"):
-        ctx.save["decks"] = [x for x in decks if x["DeckId"] != d.get("DeckId")]
+        raw = ctx.data.get("DeckId")
+        ids = [int(i) for i in (raw if isinstance(raw, list) else [raw]) if i is not None]
+        gone = [x for x in decks if x["DeckId"] in ids]
+        ctx.save["decks"] = [x for x in decks if x["DeckId"] not in ids]
         ctx.commit()
-        return {"IsDelete": True, "DeckId": d.get("DeckId")}
+        return {"IsDelete": True, "UserDeck": dict(gone[0] if gone else {}, DeckId=ids)}
     old = next((x for x in decks if x["DeckId"] == d.get("DeckId")), None)
     if old is None:
         quests.record_event(ctx.save, 6, clan=d.get("ClanId"))
