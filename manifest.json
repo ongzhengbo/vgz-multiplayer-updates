@@ -1,8 +1,9 @@
 {
- "version": 5,
+ "version": 6,
  "files": {
   "server/cloud.py": "79aae04c68398500da110cebda52fa77e551d3de2582264eca797193143f4a67",
   "server/config.json": "5a322fae54221f635d06c8c834d0db7ee457eb5e808f313a605fcbfd4044ebae",
+  "server/crafting.py": "16b140463d35d48e6a13fdf479fb6a080c210307a2d91d072cf352c89ae3ec77",
   "server/exchange.py": "a288f3e0c11ed682598e2696f7765a774c12a4b03881f21e5e96f94b79ea29a5",
   "server/handlers.py": "45caedefc5e8272b0261d6a809474edf814eeabd2f575e95be2083083c3644bb",
   "server/mp_update.py": "741b35786e72f1c6a1a2648833243bfeb672bc35a58600caab2348d3036fc830",
